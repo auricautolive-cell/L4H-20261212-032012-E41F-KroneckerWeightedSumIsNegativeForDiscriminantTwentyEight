@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The prime factor list at one is empty, giving exactly the stated convention of count zero.",
+      "clause": "omega-with-multiplicity",
+      "conclusion": "This count is subtracted from the index in the exponent of minus one.",
+      "definitions": "The length of the natural number prime factor list counts primes with their multiplicities, as in the abstract.",
+      "dependencies": "The definition uses the prime factor list from Mathlib. Its factorization interpretation supplies the multiplicity count.",
+      "hypotheses": "The finite interval begins at one, so every argument of the prime factor list is positive.",
+      "nonvacuity": "Every allowed cutoff includes both one and prime powers, so the boundary and multiplicity conventions occur in the sum.",
+      "quantifiers": "The factor count applies to each positive integer index occurring in the finite sum.",
+      "scope_and_credit": "The prime factor convention comes from the abstract of the thirteenth arXiv version of Zhi-Wei Sun’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator one gives weight one in both definitions. Every multiple of seven and every even denominator has weight zero.",
+      "clause": "kronecker-character",
+      "conclusion": "The two residue sets give the positive and negative weights respectively. The remaining classes give zero and include all indices sharing a prime factor with twenty-eight.",
+      "definitions": "For odd denominators the square factor four drops out. Quadratic reciprocity expresses the weight by the residue modulo seven and the parity of the integer obtained by subtracting one from the denominator and dividing by two. Together these data depend only on the residue modulo twenty-eight.",
+      "dependencies": "The Lean expression uses natural number remainder, finite set membership and integer values. Its correspondence with the Kronecker character follows from quadratic reciprocity and the factors at two and seven.",
+      "hypotheses": "The numerator is twenty-eight throughout. The Kronecker factor at two vanishes for even denominators, and the factor at seven vanishes when seven divides the denominator.",
+      "nonvacuity": "The indices one, five and two occur in every allowed sum and exercise the positive, negative and zero branches.",
+      "quantifiers": "The table assigns a weight to every positive integer summation index for the single fixed discriminant.",
+      "scope_and_credit": "Sun names the Kronecker symbol in the common definition on page nine and fixes the numerator at twenty-eight in the final assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The top index is included at integral cutoffs. At a nonintegral cutoff the greatest integer below the cutoff is included.",
+      "clause": "finite-summation-domain",
+      "conclusion": "The paper and target sum over the same finite collection of indices at each allowed cutoff.",
+      "definitions": "On the asserted domain, the closed natural number interval from one to the natural floor enumerates precisely those positive integers.",
+      "dependencies": "The encoding uses Mathlib’s real-to-natural floor, inclusive finite intervals and finite sums.",
+      "hypotheses": "Every cutoff in the target is at least six hundred twenty-nine thousand eight hundred nineteen and hence is positive.",
+      "nonvacuity": "The cutoff equal to the stated threshold meets the hypothesis and the interval at that cutoff contains one.",
+      "quantifiers": "The cutoff ranges over the reals. For each cutoff the summation indices are positive integers at most that cutoff.",
+      "scope_and_credit": "The common definition on page nine specifies summation up to the cutoff. The final assertion supplies the lower bound for this case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the sign is negative and the weight is one. An index divisible by two or seven contributes zero.",
+      "clause": "signed-weighted-summand",
+      "conclusion": "The multiplication in the target gives the signed Kronecker-weighted term in Sun’s summatory function.",
+      "definitions": "The sign is minus one raised to the index minus its prime factor count, and the character is the Kronecker weight with numerator twenty-eight.",
+      "dependencies": "The term uses integer exponentiation with a natural exponent and integer multiplication. The prime factor count and the residue table supply its two inputs.",
+      "hypotheses": "At positive indices, a product of as many primes as the factor count is at least two raised to that count. The count is therefore bounded by the index and natural subtraction is exact.",
+      "nonvacuity": "Index one occurs for every allowed cutoff and contributes negative one, so the summand can be nonzero.",
+      "quantifiers": "Each index in the finite interval contributes one integer term consisting of a sign times a character weight.",
+      "scope_and_credit": "The exponent with the index first and the multiplication by the Kronecker symbol are both part of Sun’s displayed definition on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold itself is included. The strict comparison excludes zero at any allowed real cutoff.",
+      "clause": "uniform-strict-negativity",
+      "conclusion": "The conclusion demands a strictly negative integer sum. A sum equal to zero would falsify the conjecture.",
+      "definitions": "The sum here is the integer-valued summatory function with the fixed discriminant twenty-eight and the specified weight and exponent.",
+      "dependencies": "The target uses the ordered real field for the cutoff comparison and the ordered integers for the sum comparison, with a finite sum linked by the natural floor.",
+      "hypotheses": "The premise is the inclusive lower bound of six hundred twenty-nine thousand eight hundred nineteen on the real cutoff.",
+      "nonvacuity": "The threshold is an admissible real witness for the premise, and every larger real cutoff is also admissible.",
+      "quantifiers": "The target universally quantifies a real cutoff and requires the sign inequality for every cutoff satisfying the antecedent.",
+      "scope_and_credit": "This is the final separately stated inequality in Zhi-Wei Sun’s Conjecture One dot Three in the fixed thirteenth arXiv version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "805733430ff92903f23e8e6602b6c4a87ae2c6ca4a65f8b2dbfd2e04a934e074",
+  "repository": "lean4human/L4H-20261212-032012-E41F-KroneckerWeightedSumIsNegativeForDiscriminantTwentyEight",
+  "reviewer_operation": "site-review-tGWUDe5_w5zocm_emfZfGiaHTkH2g_LLgT4HIQoF2z4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the author and the prime factor convention in the abstract of the thirteenth arXiv version and the common summand and final sign assertion on page nine. The target fixes the final discriminant, uses exactly the positive integer indices up to each real cutoff, preserves the exponent and Kronecker weight, and retains the inclusive threshold and the strict conclusion. Each adjoining inequality is a separate assertion with a different discriminant. The frozen proposition contains the entire final assertion.",
+  "source_digest": "e2679f9f19ae8d735f72ae6aab4c73ab43076ede20b0043c8bfe91463224cac9",
+  "target_id": "proposition"
+}
