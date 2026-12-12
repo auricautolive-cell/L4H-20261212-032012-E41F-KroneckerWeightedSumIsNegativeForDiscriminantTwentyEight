@@ -1,3 +1,4 @@
+import SunSparse28Group1109
 import SunData28
 import SunSupported
 
@@ -955,5 +956,18 @@ theorem rows28B1445 (i : ℕ) (hlo : 1445 ≤ i) (hhi : i ≤ 1492)
   · exact (hs (by decide +kernel)).elim
   · exact (hs (by decide +kernel)).elim
   · exact (hs (by decide +kernel)).elim
+
+theorem prefixRows28Through1492 (i : ℕ) (hi : 0 < i) (hend : i ≤ 1492)
+    (hs : chi28 i ≠ 0) :
+    table28 (3120515 / i) = groupedStep chi28 28 table28 (3120515 / i) := by
+  by_cases hprev : i ≤ 1300
+  · exact prefixRows28Through1300 i hi hprev hs
+  by_cases h1348 : i ≤ 1348
+  · exact rows28B1301 i (by omega) h1348 hs
+  by_cases h1396 : i ≤ 1396
+  · exact rows28B1349 i (by omega) h1396 hs
+  by_cases h1444 : i ≤ 1444
+  · exact rows28B1397 i (by omega) h1444 hs
+  exact rows28B1445 i (by omega) hend hs
 
 end SunSum
