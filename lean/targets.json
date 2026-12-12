@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-032012-E41F-KroneckerWeightedSumIsNegativeForDiscriminantTwentyEight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a real cutoff $x$, put\n$$\nS_{28}(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\ n\\le x}}(-1)^{n-\\Omega(n)}\\left(\\frac{28}{n}\\right).\n$$\nDoes $S_{28}(x)<0$ hold for every real $x\\ge 629819$?",
+          "title": "Strict negativity of the Kronecker-weighted sum for discriminant twenty-eight",
+          "value": "The conjecture asks whether a quadratic character forces a fixed sign for a summatory function built from the parity of the prime factor count."
+        },
+        "zh": {
+          "statement": "对实数截点 $x$，定义\n$$\nS_{28}(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\ n\\le x}}(-1)^{n-\\Omega(n)}\\left(\\frac{28}{n}\\right).\n$$\n是否对每个实数 $x\\ge 629819$ 都有 $S_{28}(x)<0$？",
+          "title": "判别式二十八的 Kronecker 符号加权和的严格负性",
+          "value": "本题询问二次特征加权后，按素因子总数的奇偶性定义的部分和是否具有固定符号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page nine, Conjecture One dot Three, final clause for discriminant twenty-eight.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun proposed this strict sign inequality on the basis of computation in the thirteenth version.",
+        "revision": "cc95cf7ef63e00b1295d70a1368293dcf646c55f",
+        "sha256": "e2679f9f19ae8d735f72ae6aab4c73ab43076ede20b0043c8bfe91463224cac9"
+      },
+      "state": "preparing",
+      "target_digest": "87c8da1f5b92c9f6d40f79b7e7247b27ec8130c388358eb1a797731e2e470d3c"
+    }
+  }
 }
