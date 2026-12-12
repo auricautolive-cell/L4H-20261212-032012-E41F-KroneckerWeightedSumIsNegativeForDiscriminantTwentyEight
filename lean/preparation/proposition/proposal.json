@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, $\\Omega(n)$ counts its prime factors with multiplicity, with $\\Omega(1)=0$.",
+      "id": "omega-with-multiplicity",
+      "lean_fragment": "(-1 : ℤ) ^ (n - n.primeFactorsList.length)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weight $\\left(\\frac{28}{n}\\right)$ is the Kronecker symbol.",
+      "id": "kronecker-character",
+      "lean_fragment": "  let kronecker28 (n : ℕ) : ℤ :=\n    let r := n % 28\n    if r ∈ ({1, 3, 9, 19, 25, 27} : Finset ℕ) then 1\n    else if r ∈ ({5, 11, 13, 15, 17, 23} : Finset ℕ) then -1\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_{28}(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\ n\\le x}}(-1)^{n-\\Omega(n)}\\left(\\frac{28}{n}\\right).",
+      "id": "finite-summation-domain",
+      "lean_fragment": "∀ x : ℝ, (629819 : ℝ) ≤ x →\n    (∑ n ∈ Finset.Icc 1 ⌊x⌋₊,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_{28}(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\ n\\le x}}(-1)^{n-\\Omega(n)}\\left(\\frac{28}{n}\\right).",
+      "id": "signed-weighted-summand",
+      "lean_fragment": "(-1 : ℤ) ^ (n - n.primeFactorsList.length) * kronecker28 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $S_{28}(x)<0$ hold for every real $x\\ge 629819$?",
+      "id": "uniform-strict-negativity",
+      "lean_fragment": "∀ x : ℝ, (629819 : ℝ) ≤ x →\n    (∑ n ∈ Finset.Icc 1 ⌊x⌋₊,\n      (-1 : ℤ) ^ (n - n.primeFactorsList.length) * kronecker28 n) < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cc95cf7ef63e00b1295d70a1368293dcf646c55f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the uniform strict inequality for real cutoffs and presents the Kronecker weight as an explicit periodic table. The summand combines this weight with the index and the number of prime factors counted with multiplicity.",
+      "credit": "Zhi-Wei Sun proposed this assertion in the final part of his conjecture on Kronecker-weighted sums, on page nine of the thirteenth arXiv version of On a Pair of Zeta Functions.",
+      "motivation": "Sun used computations to ask whether a quadratic character of discriminant twenty-eight makes an arithmetical summatory function strictly negative throughout the range beginning at his stated threshold.",
+      "statement": "For a real cutoff $x$, put\n$$\nS_{28}(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\ n\\le x}}(-1)^{n-\\Omega(n)}\\left(\\frac{28}{n}\\right).\n$$\nDoes $S_{28}(x)<0$ hold for every real $x\\ge 629819$?",
+      "title": "Strict negativity of the Kronecker-weighted sum for discriminant twenty-eight"
+    },
+    "zh": {
+      "contribution": "Lean 目标对满足下界的所有实数截点陈述严格不等式，并以显式周期表表示 Kronecker 权重。求和项的符号由下标与按重数计的素因子数之差决定。",
+      "credit": "孙智伟在《一对泽塔函数》预印本第十三版第九页提出此断言，列作 Kronecker 加权和猜想的末项。",
+      "motivation": "孙智伟根据计算提出，判别式二十八的二次特征能否使这一算术部分和在达到指定下界后始终严格为负。",
+      "statement": "对实数截点 $x$，定义\n$$\nS_{28}(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\ n\\le x}}(-1)^{n-\\Omega(n)}\\left(\\frac{28}{n}\\right).\n$$\n是否对每个实数 $x\\ge 629819$ 都有 $S_{28}(x)<0$？",
+      "title": "判别式二十八的 Kronecker 符号加权和的严格负性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-032012-E41F-KroneckerWeightedSumIsNegativeForDiscriminantTwentyEight",
+  "review_scope": {
+    "boundary_cases": "The index one has factor count zero and weight one. Integer endpoints are included. The threshold is included and the final comparison is strict.",
+    "correspondence": {
+      "conclusion": "The integer sum is strictly below zero for every allowed real cutoff.",
+      "correspondence": "The natural floor specifies the same finite interval. At positive indices the prime factor count is at most the index. The residue table represents the Kronecker character by quadratic reciprocity.",
+      "definitions": "The abstract fixes the multiplicity count. Page nine defines the sum with the Kronecker symbol. The Lean prime factor list and the residue table supply these definitions.",
+      "hypotheses": "The cutoff is real and the inclusive lower bound is six hundred twenty-nine thousand eight hundred nineteen. Each index in the sum is a positive integer.",
+      "reviewer": "site-review-tGWUDe5_w5zocm_emfZfGiaHTkH2g_LLgT4HIQoF2z4",
+      "scope": "This review covers the complete final assertion for discriminant twenty-eight and its dependencies from the original paper by Zhi-Wei Sun.",
+      "source_statement": "The final assertion on page nine of the thirteenth arXiv version asks for strict negativity of the sum at discriminant twenty-eight for every cutoff at or above the stated threshold."
+    },
+    "dependencies": "The target imports Mathlib and uses finite sums, the natural floor, the prime factor list and integer arithmetic. Its weight table represents the Kronecker character by quadratic reciprocity.",
+    "domains": "The cutoff is real, the finite summation ranges over positive natural numbers, and the exponent is natural while the character and sum are integers.",
+    "nonvacuity": "The threshold itself satisfies the hypothesis, and the index one is present at every allowed cutoff.",
+    "preparer": "site-publication-cc95cf7ef63e00b1295d70a1368293dcf646c55f",
+    "reviewer": "site-review-tGWUDe5_w5zocm_emfZfGiaHTkH2g_LLgT4HIQoF2z4",
+    "source_sha256": "e2679f9f19ae8d735f72ae6aab4c73ab43076ede20b0043c8bfe91463224cac9",
+    "target_digest": "87c8da1f5b92c9f6d40f79b7e7247b27ec8130c388358eb1a797731e2e470d3c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page nine, Conjecture One dot Three, final clause for discriminant twenty-eight.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed this strict sign inequality on the basis of computation in the thirteenth version.",
+    "revision": "cc95cf7ef63e00b1295d70a1368293dcf646c55f",
+    "sha256": "e2679f9f19ae8d735f72ae6aab4c73ab43076ede20b0043c8bfe91463224cac9"
+  },
+  "source_digest": "e2679f9f19ae8d735f72ae6aab4c73ab43076ede20b0043c8bfe91463224cac9",
+  "sources": {
+    "README.md": {
+      "sha256": "e2679f9f19ae8d735f72ae6aab4c73ab43076ede20b0043c8bfe91463224cac9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let kronecker28 (n : ℕ) : ℤ :=\n    let r := n % 28\n    if r ∈ ({1, 3, 9, 19, 25, 27} : Finset ℕ) then 1\n    else if r ∈ ({5, 11, 13, 15, 17, 23} : Finset ℕ) then -1\n    else 0\n  ∀ x : ℝ, (629819 : ℝ) ≤ x →\n    (∑ n ∈ Finset.Icc 1 ⌊x⌋₊,\n      (-1 : ℤ) ^ (n - n.primeFactorsList.length) * kronecker28 n) < 0\n",
+    "state": "preparing",
+    "target_digest": "87c8da1f5b92c9f6d40f79b7e7247b27ec8130c388358eb1a797731e2e470d3c"
+  },
+  "target_id": "proposition"
+}

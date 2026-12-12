@@ -24,6 +24,30 @@
           "value": "本题询问二次特征加权后，按素因子总数的奇偶性定义的部分和是否具有固定符号。"
         }
       },
+      "review": {
+        "boundary_cases": "The index one has factor count zero and weight one. Integer endpoints are included. The threshold is included and the final comparison is strict.",
+        "correspondence": {
+          "conclusion": "The integer sum is strictly below zero for every allowed real cutoff.",
+          "correspondence": "The natural floor specifies the same finite interval. At positive indices the prime factor count is at most the index. The residue table represents the Kronecker character by quadratic reciprocity.",
+          "definitions": "The abstract fixes the multiplicity count. Page nine defines the sum with the Kronecker symbol. The Lean prime factor list and the residue table supply these definitions.",
+          "hypotheses": "The cutoff is real and the inclusive lower bound is six hundred twenty-nine thousand eight hundred nineteen. Each index in the sum is a positive integer.",
+          "reviewer": "site-review-tGWUDe5_w5zocm_emfZfGiaHTkH2g_LLgT4HIQoF2z4",
+          "scope": "This review covers the complete final assertion for discriminant twenty-eight and its dependencies from the original paper by Zhi-Wei Sun.",
+          "source_statement": "The final assertion on page nine of the thirteenth arXiv version asks for strict negativity of the sum at discriminant twenty-eight for every cutoff at or above the stated threshold."
+        },
+        "dependencies": "The target imports Mathlib and uses finite sums, the natural floor, the prime factor list and integer arithmetic. Its weight table represents the Kronecker character by quadratic reciprocity.",
+        "domains": "The cutoff is real, the finite summation ranges over positive natural numbers, and the exponent is natural while the character and sum are integers.",
+        "evidence": {
+          "audit_sha256": "9d26e7572296fb4091016c64bec1004cf4bfd15e609dd70edcc6f8470fb629e0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "805733430ff92903f23e8e6602b6c4a87ae2c6ca4a65f8b2dbfd2e04a934e074"
+        },
+        "nonvacuity": "The threshold itself satisfies the hypothesis, and the index one is present at every allowed cutoff.",
+        "preparer": "site-publication-cc95cf7ef63e00b1295d70a1368293dcf646c55f",
+        "reviewer": "site-review-tGWUDe5_w5zocm_emfZfGiaHTkH2g_LLgT4HIQoF2z4",
+        "source_sha256": "e2679f9f19ae8d735f72ae6aab4c73ab43076ede20b0043c8bfe91463224cac9",
+        "target_digest": "87c8da1f5b92c9f6d40f79b7e7247b27ec8130c388358eb1a797731e2e470d3c"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "cc95cf7ef63e00b1295d70a1368293dcf646c55f",
         "sha256": "e2679f9f19ae8d735f72ae6aab4c73ab43076ede20b0043c8bfe91463224cac9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "87c8da1f5b92c9f6d40f79b7e7247b27ec8130c388358eb1a797731e2e470d3c"
     }
   }
